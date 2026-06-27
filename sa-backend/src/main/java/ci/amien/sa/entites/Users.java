@@ -2,6 +2,8 @@ package ci.amien.sa.entites;
 
 import jakarta.persistence.*;
 
+import java.util.Date;
+
 @Entity
 @Table(name = "users")
 public class Users {
@@ -14,16 +16,21 @@ public class Users {
     private String email;
     private String telephone;
     private int age ;
+    private Date creation;
+    @Column(name = "mis_a_jour")
+    private Date mis_a_Jour;
 
     public Users() {
     }
 
-    public Users(int id, String nom, String email, String telephone, int age) {
+    public Users(int id, String nom, String email, String telephone, int age, Date creation, Date mis_a_Jour) {
         this.id = id;
         this.nom = nom;
         this.email = email;
         this.telephone = telephone;
         this.age = age;
+        this.creation = creation;
+        this.mis_a_Jour = mis_a_Jour;
     }
 
     public String getTelephone() {
@@ -64,5 +71,13 @@ public class Users {
 
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public Date getCreation() {
+        return creation;
+    }
+
+    public Date getMis_a_Jour() {
+        return mis_a_Jour;
     }
 }

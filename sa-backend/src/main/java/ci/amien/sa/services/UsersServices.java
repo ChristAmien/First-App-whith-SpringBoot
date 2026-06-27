@@ -1,19 +1,25 @@
 package ci.amien.sa.services;
 
+import ci.amien.sa.dto.UsersDto;
 import ci.amien.sa.entites.Users;
+import ci.amien.sa.mapper.UsersDTOMapper;
 import ci.amien.sa.repositorie.UsersRepositorie;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 @Service
 public class UsersServices {
 
+    private final UsersDTOMapper usersDTOMapper;
+
     private final UsersRepositorie userRepositorie;
 
-    public UsersServices(UsersRepositorie userRepositorie) {
+    public UsersServices(UsersDTOMapper usersDTOMapper, UsersRepositorie userRepositorie) {
+        this.usersDTOMapper = usersDTOMapper;
         this.userRepositorie = userRepositorie;
     }
 
@@ -29,8 +35,9 @@ public class UsersServices {
     }
 
     // Récupérer tous les utilisateurs
-    public List<Users> search() {
-        return this.userRepositorie.findAll();
+    public Stream<UsersDto> search() {
+        return this.userRepositorie.findAll().stream().
+                map( users -> new UsersDto(users.getId(),users.getNom(),users.getEmail(),users.getTelephone(),users.getAge()));
     }
 
     // Récupérer un utilisateur par son id

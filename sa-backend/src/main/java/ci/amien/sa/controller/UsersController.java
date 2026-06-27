@@ -1,6 +1,7 @@
 package ci.amien.sa.controller;
 
 import ci.amien.sa.dto.ErrorEntity;
+import ci.amien.sa.dto.UsersDto;
 import ci.amien.sa.entites.Users;
 import ci.amien.sa.services.UsersServices;
 import jakarta.persistence.EntityNotFoundException;
@@ -8,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
@@ -30,7 +32,7 @@ public class UsersController {
      }
 
      @GetMapping
-     public List<Users> search(){
+     public Stream<UsersDto> search(){
         return this.userService.search();
      }
 
